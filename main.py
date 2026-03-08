@@ -1,130 +1,72 @@
-import random
-# characters
-letters = "abcdefghijklmnopqrstuvwxyz"
-numbers = "1234567890"
-symbols = "!@#$%^&*()"
-
-while True:
-    char = ""
-    charinclude = input("include letters? (y/n): ")
-    while True:
-        if charinclude != 'y' and charinclude != 'n':
-            print('must be y or n, type again')
-            charinclude = input("include letters? (y/n): ")
-        elif charinclude == 'y':
-            char += letters
-            break
-        else:
-            break
-
-    charinclude = input("include capital letters? (y/n): ")    
-    while True:
-        if charinclude != 'y' and charinclude != 'n':
-            print('must be y or n, type again')
-            charinclude = input("include capital letters? (y/n): ")
-        elif charinclude == 'y':
-            char += letters.upper()
-            break
-        else:
-            break
-
-    charinclude = input("include numbers? (y/n): ")    
-    while True:
-        if charinclude != 'y' and charinclude != 'n':
-            print('must be y or n, type again')
-            charinclude = input("include numbers? (y/n): ")
-        elif charinclude == 'y':
-            char += numbers
-            break
-        else:
-            break
-
-    asksymbols = ''
-        
-    if len(char) < 1:
-        char += symbols
-        asksymbols = 'no'
-
-    if asksymbols != 'no':
-        charinclude = input("include symbols? (y/n): ")
-    while True:
-        if asksymbols == 'no':
-            break
-        if charinclude != 'y' and charinclude != 'n':
-            print('must be y or n, type again')
-            charinclude = input("include symbols? (y/n): ")
-        elif charinclude == 'y':
-            char += symbols
-            break
-        else:
-            break
-
-    # getting information and checking if valid
-    # checking if count is int and positive
-    while True:
-        count = input("enter password count: ")
-        try:
-            nun = int(count)
-            if nun <= 0:
-                print("must be a positive interger")
-            else:
-                break
-        except ValueError:
-            print("must be an interger")
-    # checking if requireall is y or n
-    if char == (letters + letters.upper() + numbers + symbols):
-        requireall = input("require all type? (y/n): ")
-        while True:
-            if requireall != "y" and requireall != "n":
-                print("error, type again")
-                requireall = input("require all type? (y/n): ")
-            else:
-                break
+import ttkbootstrap as tk
+import random as r
+root = tk.Window(
+    title="The First Application",
+    size=(800,400),
+    themename="yeti"
+)
+def hello():
+    text =  entry.get()
+    
+    if len(text)<1 :
+        print("you typed nothing")
+        buton.config(text = "NOTHING HERE CHUCKLENUTS")  
+    elif text == "im gay":
+        print("me too bro")
+        buton.config(text= "me too bro")
+    elif text == "nothing" or text == "NOTHING HERE CHUCKLENUTS":
+        print("bro aint slick")
+        buton.config(text = "bro aint slick")  
+    elif text == "10.5":
+        print("nubububububububububububububububiggubububububububububububububububa")
+        buton.config(text = "nubububububububububububububububiggububububububububububububububub")  
     else:
-        requireall = 'n'
-    # checking if passlen is valid
-    while True:
-        passlen = input("enter password length(>=4): ")
-        try:
-            num = int(passlen)
-            if num >= 4 and requireall == 'y':
-                print("your password length:", passlen)
-                break
-            elif requireall == 'n' and num != 0:
-                print("your password length:", passlen)
-                break
-            else:
-                print("password length invalid")
-        except ValueError:
-            print("password length invalid")
+        print("you typed","'", text, "'")
+        buton.config(text = entry.get())
+    entry.delete(0,'end')
+    cor = colorroll()
+    label.config(background = cor)
+style = tk.Style
+def colorroll():
+    cha = "0123456789ABCDEF"
+    color = "#"
+    for i in range(6):
+        color += r.choice(cha)
+    style.configure("Color.TFrame")
+    return color
 
-    # generating password based on input
-    for j in range(int(count)):
-        password = ""
-        if requireall == "y":
-            password += random.choice(letters)
-            password += random.choice(numbers)
-            password += random.choice(symbols)
-            password += random.choice(letters.upper())
-            for i in range(int(passlen)-4):
-                password += random.choice(char)
-        elif requireall == "n":
-            for i in range(int(passlen)):
-                password += random.choice(char)
-        print("your password:", password)
+def colorrandom():
+    red = r.randint(0,255)
+    blue = r.randint(0,255)
+    green = r.randint(0,255)
+    colour = f"({red},{blue},{green})"
+    return colour
 
-    if int(passlen) >= 8 and char == (letters + letters.upper() + numbers + symbols):
-        print("password is strong")
+#def copy_color():
+#    text = text1.cget("text")
+#    root.clipboard_clear()
+#    root.clipboard_append(text)
+
+def changetheme():
+    current = root.style.theme.name
+    print(current)
+    if current == "solar":
+        root.style.theme_use("darkly")
+    elif current == "darkly":
+        root.style.theme_use("cyborg")
+    elif current == "cyborg":
+        root.style.theme_use("vapor")
     else:
-        print("maybe try a longer password and stronger structures, password is kinda weak")
-
-    con = input("continue? (y/n): ")
-    while True:
-        if con != 'y' and con != 'n':
-            print('must be y or n, type again')
-            con = input("continue? (y/n): ")
-        else:
-            break
-
-    if con == 'n':
-        break
+        root.style.theme_use("solar")
+    current = root.style.theme.name
+    label.config(text=current)
+frame = tk.Frame(root, width=50,height=50, style = "secondary")
+label = tk.Label(text = "ai hoi", font = ("Arial", 15, "bold italic underline"), background = colorroll())
+label.grid(row=500,column=150)
+buton = tk.Button(root,text="hello vro",bootstyle='danger',command=changetheme)
+buton.grid(row=200,column=150)
+entry = tk.Entry(root)
+entry.grid(row=40,column=100,sticky='nsew')
+root.columnconfigure(0,weight=3)
+root.columnconfigure(1,weight=1)
+root.mainloop()
